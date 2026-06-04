@@ -134,8 +134,19 @@ def przetwarzaj_paczke_powiatu(url, nazwa_powiatu, output_dir):
                     except Exception as e:
                         print(f"[{nazwa_powiatu}] Błąd odczytu GML ({czysta_nazwa}): {e}")
                     finally:
+                        # 1. Usuwamy podstawowy plik tymczasowy (GML/XML)
                         if os.path.exists(temp_path):
                             os.remove(temp_path)
+                        
+                        # 2. Usuwamy pliki .gfs wygenerowane przez silnik GIS
+                        sciezka_bez_rozszerzenia = os.path.splitext(temp_path)[0]
+                        mozliwe_pliki_gfs = [
+                            temp_path + ".gfs", 
+                            sciezka_bez_rozszerzenia + ".gfs"
+                        ]
+                        for gfs_path in mozliwe_pliki_gfs:
+                            if os.path.exists(gfs_path):
+                                os.remove(gfs_path)
                             
         if gdfs:
             punkty = pd.concat(gdfs, ignore_index=True)

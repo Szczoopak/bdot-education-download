@@ -4,13 +4,11 @@ import pandas as pd
 import geopandas as gpd
 import warnings
 
-# Wyłączenie ostrzeżeń GeoPandas
 warnings.filterwarnings("ignore")
 
 def scal_pliki_bdot(input_dir, output_filename):
     """Wczytuje wszystkie pliki .gpkg z folderu i scala je w jeden zbiorczy plik."""
     
-    # Szukamy wszystkich plików z rozszerzeniem .gpkg w wskazanym folderze
     szablon_sciezki = os.path.join(input_dir, "*.gpkg")
     lista_plikow = glob.glob(szablon_sciezki)
     
@@ -23,14 +21,12 @@ def scal_pliki_bdot(input_dir, output_filename):
     lista_gdfs = []
     
     for idx, sciezka_pliku in enumerate(lista_plikow, 1):
-        # Wyciągamy samą nazwę powiatu z nazwy pliku (np. "Warszawa" z "edukacja/Warszawa.gpkg")
         nazwa_powiatu = os.path.splitext(os.path.basename(sciezka_pliku))[0]
         
         try:
             gdf = gpd.read_file(sciezka_pliku)
             
             if not gdf.empty:
-                # DODATKOWA WARTOŚĆ: dodajemy kolumnę, aby w ArcGIS wiedzieć, jaki to powiat
                 gdf['powiat_zrodlowy'] = nazwa_powiatu
                 lista_gdfs.append(gdf)
                 print(f" [{idx}/{len(lista_plikow)}] Pomyślnie wczytano: {nazwa_powiatu}")
@@ -64,7 +60,6 @@ def scal_pliki_bdot(input_dir, output_filename):
         print("Nie udało się połączyć danych – brak poprawnych warstw w pamięci.")
 
 if __name__ == "__main__":
-    # Nazwa folderu z Twoimi powiatami i nazwa pliku wyjściowego
     katalog_wejsciowy = "edukacja"
     plik_wyjsciowy = "cala_polska_edukacja.gpkg"
     
